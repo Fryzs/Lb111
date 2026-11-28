@@ -1,12 +1,11 @@
-namespace Lb111
+﻿namespace Lb111
 {
     public partial class Form1 : Form
     {
-        private SeasonManager seasonManager;
+        private readonly SeasonManager seasonManager;
         public Form1()
         {
             InitializeComponent();
-
 
             seasonManager = new SeasonManager();
 
@@ -21,38 +20,18 @@ namespace Lb111
             seasonManager.Attach(house);
         }
 
-        private void Form1_Load(object sender, EventArgs e)
+        private void SetSeason(Season season)
         {
-
+            seasonManager.SetSeason(season);
+            Text = $"Пори року — {season}";
         }
 
-        private void button1_Click(object sender, EventArgs e)
-        {
-            seasonManager.SetSeason(Season.Spring);
+        private void button1_Click(object sender, EventArgs e) => SetSeason(Season.Spring);
 
-        }
+        private void button2_Click(object sender, EventArgs e) => SetSeason(Season.Summer);
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-            seasonManager.SetSeason(Season.Summer);
+        private void button3_Click(object sender, EventArgs e) => SetSeason(Season.Autumn);
 
-        }
-
-        private void button3_Click(object sender, EventArgs e)
-        {
-            seasonManager.SetSeason(Season.Autumn);
-
-        }
-
-        private void button4_Click(object sender, EventArgs e)
-        {
-            seasonManager.SetSeason(Season.Winter);
-
-        }
-
-        private void pictureBox4_Click(object sender, EventArgs e)
-        {
-
-        }
+        private void button4_Click(object sender, EventArgs e) => SetSeason(Season.Winter);
     }
 }

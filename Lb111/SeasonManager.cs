@@ -9,12 +9,14 @@ namespace Lb111
 
     public class SeasonManager : ISubject
     {
-        private List<IObserver> observers = new List<IObserver>();
+        private readonly List<IObserver> observers = new List<IObserver>();
         private Season currentSeason;
 
         public void Attach(IObserver observer)
         {
-            observers.Add(observer);
+            // Повторна підписка давала б подвійні сповіщення.
+            if (!observers.Contains(observer))
+                observers.Add(observer);
         }
 
         public void Detach(IObserver observer)
