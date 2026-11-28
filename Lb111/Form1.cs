@@ -6,6 +6,7 @@
         public Form1()
         {
             InitializeComponent();
+            UiTheme.Theme.Apply(this);
 
             seasonManager = new SeasonManager();
 
